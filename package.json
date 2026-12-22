@@ -1,6 +1,6 @@
 {
   "name": "dsh-telegram-outbox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Minimal one-way Telegram notifications for DeepSeek Harness: an explicit agent tool that sends plain text to one configured chat.",
   "license": "MIT",

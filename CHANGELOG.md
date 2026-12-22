@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 2026-12-22
+
+- Validate `chatId` as an integer in the configuration schema and as a safe integer at runtime. Fractional, unsafe, or otherwise invalid configured values now produce an explicit configuration error instead of silently falling back to `TELEGRAM_CHAT_ID`.
+- Add regression tests for fractional and unsafe chat ids, including direct tool construction that bypasses the DSH configuration schema.
+- Clarify that the plugin adds no logging of its own, while DSH's normal Session history records tool calls including the message `text` argument.
+- Point security reports to the repository's private vulnerability reporting link.
+
 ## 0.1.0 — 2026-12-22
 
 Initial public release.

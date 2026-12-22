@@ -13,8 +13,6 @@ export const Config = Schema.object({
   /** Numeric Telegram chat id that receives every message. Zero means unset. */
   chatId: Schema.number()
     .step(1)
-    .min(-Number.MAX_SAFE_INTEGER)
-    .max(Number.MAX_SAFE_INTEGER)
     .default(0),
   /** DSH credential reference that holds the BotFather token. */
   tokenRef: Schema.string()
@@ -31,6 +29,9 @@ export const Config = Schema.object({
  */
 export function apply(ctx, rawConfig = {}) {
   const config = Config(rawConfig ?? {});
+  if (!Number.isSafeInteger(config.chatId)) {
+    throw new Error('Invalid Telegram outbox configuration: "chatId" must be a safe integer (0 means unset).');
+  }
   const hosts = normaliseHosts(config.apiHosts);
   const client = new TelegramClient({ hosts });
   ctx.tools.register(createTelegramTool({

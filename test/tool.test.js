@@ -51,6 +51,8 @@ test('exports the plugin contract and schema defaults', () => {
   assert.equal(plugin.Config({ chatId: -1001234567890 }).chatId, -1001234567890);
   assert.throws(() => plugin.Config({ tokenRef: 'not a ref' }), /pattern|match regexp/i);
   assert.throws(() => plugin.Config({ chatId: '42' }), /number/i);
+  assert.throws(() => plugin.Config({ chatId: 1.5 }), /multiple of 1/i);
+  assert.throws(() => plugin.Config({ chatId: Number.NaN }), /multiple of 1/i);
 });
 
 test('apply registers telegram_send with the expected schema', () => {
@@ -89,6 +91,27 @@ test('resolveRecipient prefers explicit config and falls back to TELEGRAM_CHAT_I
   assert.equal(await resolveRecipient({ credentials, chatId: 0 }), CHAT_ID);
   assert.equal(await resolveRecipient({ credentials, chatId: undefined }), CHAT_ID);
   assert.equal(await resolveRecipient({ credentials: credentialStore(new Map()), chatId: 0 }), undefined);
+});
+
+test('an invalid chatId is rejected instead of silently falling back to a credential', async () => {
+  const credentials = credentialStore(new Map([[CHAT_ID_REF, String(CHAT_ID)]]));
+  for (const chatId of [1.5, Number.MAX_SAFE_INTEGER + 1, '42', NaN, Infinity]) {
+    await assert.rejects(
+      resolveRecipient({ credentials, chatId }),
+      /Invalid Telegram outbox configuration: "chatId" must be a safe integer/,
+    );
+  }
+});
+
+test('apply rejects a non-safe-integer chatId that passes the numeric step check', () => {
+  const ctx = {
+    tools: { register() {} },
+    credentials: credentialStore(baseValues()),
+  };
+  assert.throws(
+    () => plugin.apply(ctx, { chatId: Number.MAX_SAFE_INTEGER + 1, tokenRef: TOKEN_REF }),
+    /Invalid Telegram outbox configuration: "chatId" must be a safe integer/,
+  );
 });
 
 test('sends plain text to the configured chat and returns message ids', async () => {
@@ -130,6 +153,20 @@ test('a missing recipient produces an actionable error without calling the API',
     client,
   });
   await assert.rejects(tool.execute({ text: 'hello' }, {}), /recipient is not configured.*chatId.*TELEGRAM_CHAT_ID/s);
+  assert.equal(client.calls.length, 0);
+});
+
+test('a fractional config chatId is rejected by the tool even when direct construction bypasses the schema', async () => {
+  const client = fakeClient(() => ({ message_id: 1 }));
+  const tool = createTelegramTool({
+    credentials: credentialStore(baseValues()),
+    config: { chatId: 1.5, tokenRef: TOKEN_REF },
+    client,
+  });
+  await assert.rejects(
+    tool.execute({ text: 'hello' }, {}),
+    /Invalid Telegram outbox configuration: "chatId" must be a safe integer/,
+  );
   assert.equal(client.calls.length, 0);
 });
 

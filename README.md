@@ -140,13 +140,14 @@ This option changes the destination address, not an HTTP proxy. The plugin does 
 - If a multi-part message fails part-way, the error states how many parts were already sent and lists their message ids. A transport error is reported as “delivery was not confirmed”, not as a definite failure.
 - Tool cancellation is forwarded to the active request. If it happens after some parts were sent, the cancelled error still lists what was confirmed.
 - A `429` response is surfaced with Telegram's description. Automatic retry-after handling is not implemented.
-- No message content, token, or chat id is logged by the plugin. Request errors are reworded without including the bot-token-bearing URL.
+- The plugin adds no logging of its own, and request errors are reworded without including the bot-token-bearing URL. The token and configured chat id are not tool arguments. DSH itself records every tool call in the Session history, so the `text` argument is stored there; see Security and privacy below.
 
 ## Security and privacy
 
 - **One fixed destination.** The model cannot choose a chat id. Prompt-injected content can still try to send sensitive text or spam to the configured chat, so use normal DSH tool permissions and approval policies for the agent that can call `telegram_send`.
 - **Token handling.** Put the token only in DSH credentials or the launch environment, never in `cordis.patch.yml`, issues, or screenshots. The plugin resolves it at call time, so rotating the stored value takes effect without editing the plugin.
 - **Telegram is not end-to-end encrypted for bots.** Message text is visible to Telegram and is subject to Telegram's retention rules. Do not use this for secrets you would not send through Telegram.
+- **DSH records tool calls.** Like any DSH tool, `telegram_send` has its arguments (`text`, `silent`) and result written to the Session history. The plugin adds no logging of its own, but the message text is retained locally in that history. Do not send secrets you would not want stored there.
 - **No inbound surface.** There is no webhook server, update polling, or Telegram-to-agent command path. Replies to the bot are ignored by this plugin.
 - **Fallback addresses are not a proxy.** They still connect to Telegram endpoints and still verify the `api.telegram.org` certificate.
 - **Runs at your DSH Host's network privileges.** The tool only performs outbound HTTPS to the configured API addresses, but like any plugin it is code running in the Host process. Review the source or pin a version if that matters to you.
