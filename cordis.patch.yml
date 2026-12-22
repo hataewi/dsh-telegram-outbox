@@ -1,0 +1,6 @@
+# The plugin's Config schema supplies defaults. Set chatId in the plugin's
+# configuration, or store the numeric chat id in the TELEGRAM_CHAT_ID DSH
+# credential. Never place the bot token in this file.
+- insert:
+    - id: telegram-notify
+      name: dsh-telegram-outbox

@@ -1,0 +1,56 @@
+{
+  "name": "dsh-telegram-outbox",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Minimal one-way Telegram notifications for DeepSeek Harness: an explicit agent tool that sends plain text to one configured chat.",
+  "license": "MIT",
+  "homepage": "https://github.com/hataewi/dsh-telegram-outbox#readme",
+  "bugs": {
+    "url": "https://github.com/hataewi/dsh-telegram-outbox/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hataewi/dsh-telegram-outbox.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "telegram",
+    "telegram-bot",
+    "notifications"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "SECURITY.md",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.20.1"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

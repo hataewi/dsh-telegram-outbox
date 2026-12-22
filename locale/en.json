@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Telegram outbox",
+    "description": "Adds telegram_send: the agent can send a plain-text message to one configured Telegram chat through your own bot. Set chatId in this plugin's configuration and store the BotFather token as TELEGRAM_BOT_TOKEN in DSH credentials. One-way only: replies to the bot are not read. Works from scheduled tasks while DSH is running."
+  }
+}
