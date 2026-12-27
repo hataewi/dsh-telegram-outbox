@@ -15,7 +15,7 @@ test('package manifest is publishable and pins the tested DSH line', () => {
   assert.equal(pkg.name, 'dsh-telegram-outbox');
   assert.equal(pkg.license, 'MIT');
   assert.equal(pkg.private, undefined);
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.4');
+  assert.equal(pkg.engines.dsh, '^0.3.0-rc.4 || ^0.4.0-rc.1');
   assert.match(pkg.engines.node, />=22/);
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
   assert.equal(pkg.repository.url, 'git+https://github.com/hataewi/dsh-telegram-outbox.git');

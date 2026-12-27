@@ -19,7 +19,7 @@ It is not a replacement for those plugins. It is an alternative for people who o
 
 ## Requirements
 
-- DeepSeek Harness `^0.3.0-rc.4` (tested on `0.3.0-rc.4`; the Host APIs may change in later DSH releases).
+- DeepSeek Harness `^0.4.0-rc.1` or the earlier `^0.3.0-rc.4` line (tested on `0.3.0-rc.4` and `0.4.0-rc.1`; the Host APIs may change in later DSH releases).
 - Node.js 22 or newer.
 - A bot token from [@BotFather](https://t.me/BotFather).
 - A running DSH Host when the tool is called. Scheduled notifications only run while DSH is running.
@@ -160,7 +160,7 @@ See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 - Exactly one configured recipient chat.
 - No background scheduler: scheduling belongs to DSH or another tool. DSH must be running when a scheduled turn calls the tool.
 - Delivery is not guaranteed against process crashes or an unconfirmed response. A lost response may still correspond to a delivered message; the tool will say it was not confirmed and will not resend automatically.
-- Tested live on Windows with a private chat and DSH `0.3.0-rc.4`. Group/channel delivery and other operating systems rely on the platform APIs and are not covered by live tests in this repository.
+- Tested live on Windows with a private chat on DSH `0.3.0-rc.4` and `0.4.0-rc.1`. Group/channel delivery and other operating systems rely on the platform APIs and are not covered by live tests in this repository.
 
 ## Development
 

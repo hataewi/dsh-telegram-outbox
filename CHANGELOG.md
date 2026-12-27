@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-27
+
+- Extend `engines.dsh` from `^0.3.0-rc.4` to `^0.3.0-rc.4 || ^0.4.0-rc.1`, so DSH `0.4.0-rc.1` no longer refuses to load the plugin. The previous range admitted only 0.3.x releases.
+- Verify the unchanged tool, credentials and configuration APIs against DSH `0.4.0-rc.1`: activation with the default configuration, the registered `telegram_send` tool, and a live Telegram delivery.
+- Refresh the locked `@deepseek-ai/schemastery` dependency to the 3.21.0 line shipped by DSH `0.4.0-rc.1`, and update the compatibility notes in the README.
+
 ## 0.1.1 — 2026-12-22
 
 - Validate `chatId` as an integer in the configuration schema and as a safe integer at runtime. Fractional, unsafe, or otherwise invalid configured values now produce an explicit configuration error instead of silently falling back to `TELEGRAM_CHAT_ID`.
